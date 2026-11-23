@@ -914,13 +914,18 @@
           ],
           "datePublished": "2026",
           "inLanguage": "en",
-          "url": "https://nathanielcohen3.github.io/aura_website/",
+          "url": "https://arxiv.org/abs/2611.26540",
+          "sameAs": [
+            "https://kyutai.org/blog/2026-11-20-aura/",
+            "https://github.com/kyutai-labs/aura",
+            "https://huggingface.co/collections/kyutai/aura"
+          ],
           "isPartOf": {
             "@type": "PublicationEvent",
             "name": "British Machine Vision Conference (BMVC) 2026"
           },
           "keywords": "audio-driven avatar, streaming video generation, diffusion distillation, talking head, causal generation, Kyutai",
-          "abstract": "AURA generates high-resolution talking-head video chunk-by-chunk at 9.7 fps with a rolling KV cache, using a two-stage distillation pipeline that turns a 50-step bidirectional teacher into a 4-step causal student. It matches the teacher's quality while running 17x faster, achieving 720p avatar streaming on a single GPU."
+          "abstract": "AURA generates talking-head video chunk by chunk with a rolling KV cache, using a two-stage distillation pipeline that turns a 50-step bidirectional teacher into a 4-step causal student. AURA 1.3B streams 576p video in real time on a single GPU (20.7 fps), and AURA 5B streams 720p video at 9.7 fps while matching its teacher and running 17x faster. Weights of both models are released along with a dataset of 30K synthetic videos."
         },
         {
           "@type": "ScholarlyArticle",
@@ -1093,6 +1098,12 @@
       <!-- Newest first. Entries after the 4th are collapsed behind "Show more". -->
       <ul class="news" id="newslist">
         <li>
+          <time datetime="2026-11-20">Nov 2026</time>
+          <span><b>AURA</b> is released: <a href="https://arxiv.org/abs/2611.26540">paper</a>, <a href="https://github.com/kyutai-labs/aura">code</a>,
+            <a href="https://huggingface.co/collections/kyutai/aura">weights</a> of AURA 1.3B (real time) and 5B, a 30K-video dataset, and a
+            <a href="https://aura.kyutai.org/">live demo</a>. <a href="https://kyutai.org/blog/2026-11-20-aura/">Kyutai blog post</a></span>
+        </li>
+        <li>
           <time datetime="2026-09-24">Sep 2026</time>
           <span>Gave a talk at Mines Paris (IDSC track) on <a href="https://kyutai.org">Kyutai</a>'s research and
             <b>AURA</b>.</span>
@@ -1169,10 +1180,11 @@
           </p>
 
           <div class="plinks">
-            <a href="https://nathanielcohen3.github.io/aura_website/">Website</a>
-            <a href="https://nathanielcohen3.github.io/aura_website/static/paper/AURA_bmvc.pdf">Paper</a>
-            <span class="soon" title="Release planned before BMVC 2026">arXiv soon</span>
-            <span class="soon" title="Release planned before BMVC 2026">Code soon</span>
+            <a href="https://kyutai.org/blog/2026-11-20-aura/">Website</a>
+            <a href="https://arxiv.org/abs/2611.26540">arXiv</a>
+            <a href="https://github.com/kyutai-labs/aura">Code</a>
+            <a href="https://huggingface.co/collections/kyutai/aura">Models</a>
+            <a href="https://aura.kyutai.org/">Demo</a>
             <button type="button" data-toggle="abs-aura" aria-expanded="false">Abstract</button>
             <button type="button" data-toggle="bib-aura" aria-expanded="false">BibTeX</button>
           </div>
@@ -1180,17 +1192,20 @@
           <div class="panel" id="abs-aura" hidden>
             <p>Current audio-driven video diffusion models can synthesize realistic talking-head videos but generally
               require dozens of diffusion denoising steps over multi-second video chunks, making them unsuitable for
-              streaming applications such as voice assistants and virtual avatars, where low latency and online causal
-              generation are required properties. AURA generates high-resolution video chunk-by-chunk at 9.7 fps with a
-              rolling KV cache, requiring only the audio of the current chunk rather than the multi-second audio
-              look-ahead buffered by bidirectional models, making it well-suited to interactive avatar applications.
-              Our two-stage distillation pipeline first aligns the causal student with the teacher, by training it to
-              match the teacher's trajectories with fewer diffusion steps and a chunk-wise causal attention mask, then
-              applies Distribution Matching Distillation (DMD) with backward simulation to close the remaining quality
-              gap. On standard talking-head benchmarks, AURA matches the teacher's quality while running 17× faster,
-              achieving 720p avatar streaming on a single GPU. To support reproducibility and further research, we
-              release our model's weights along with a dataset of 30K synthetic videos and their precomputed teacher
-              trajectories.</p>
+              streaming applications such as voice assistants and virtual avatars, where low-latency and online causal
+              generation are required properties. AURA generates video chunk by chunk with a rolling KV cache,
+              requiring only the audio of the current chunk to start generating, rather than a multi-second audio
+              look-ahead like bidirectional models. It comes in two sizes: AURA 1.3B streams 576p video in real time
+              on a single GPU (20.7 fps for a 16 Hz playback rate), making it suited to interactive avatar
+              applications, and AURA 5B streams 720p video at 9.7 fps. Our two-stage distillation pipeline first
+              aligns the causal student with the teacher, by training it to match the teacher's trajectories with
+              fewer diffusion steps and a chunk-wise sliding window causal attention mask, then applies Distribution
+              Matching Distillation (DMD) with backward simulation to close the remaining quality gap. On standard
+              talking-head benchmarks, AURA 1.3B runs 23× faster than its own bidirectional teacher and reaches a
+              quality comparable to TalkVerse at a lower resolution, and AURA 5B matches its TalkVerse teacher at
+              720p while running 17× faster. To support reproducibility and further research on streaming avatar
+              generation, we release the weights of both models along with a dataset of 30K synthetic videos and
+              their precomputed teacher trajectories.</p>
           </div>
 
           <div class="panel bibbox" id="bib-aura" hidden>
@@ -1277,7 +1292,7 @@
 
   <footer>
     <div class="wrap">
-      <p>© 2026 Nathaniel Cohen · Last updated September 2026</p>
+      <p>© 2026 Nathaniel Cohen · Last updated November 2026</p>
     </div>
   </footer>
 
